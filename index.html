@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Viagem para Beto Carrero World</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+    }
+    .header {
+      background: url('https://www.betocarrero.com.br/images/parque.jpg') no-repeat center;
+      background-size: cover;
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+    }
+    .btn {
+      background: #ff6600;
+      color: white;
+      padding: 15px 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+    .btn:hover {
+      background: #e65c00;
+    }
+    .info {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Viagem para Beto Carrero World 🎢</h1>
+  <p>Garanta sua experiência inesquecível!</p>
+</div>
+
+<div class="container">
+  <button class="btn" onclick="getLocation()">Ver disponibilidade perto de mim</button>
+
+  <div class="info" id="resultado">
+    Clique no botão para verificar sua localização.
+  </div>
+</div>
+
+<script>
+  function getLocation() {
+    const output = document.getElementById("resultado");
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          let lat = position.coords.latitude;
+          let lon = position.coords.longitude;
+
+          output.innerHTML = `
+            <strong>Localização detectada com sucesso!</strong><br>
+            Latitude: ${lat}<br>
+            Longitude: ${lon}<br><br>
+            Buscando pacotes próximos de você...
+          `;
+
+          // Aqui você pode enviar para seu servidor
+          // fetch("https://seuservidor.com/api", { method: "POST", body: JSON.stringify({lat, lon}) });
+
+        },
+        (error) => {
+          output.innerHTML = "Permissão negada ou erro ao obter localização.";
+        }
+      );
+    } else {
+      output.innerHTML = "Seu navegador não suporta geolocalização.";
+    }
+  }
+</script>
+
+</body>
+</html>
